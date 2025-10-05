@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VaultX - Personal Secure Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: url('/static/images/secure.jpg') no-repeat center center/cover;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            color: #f0f0f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.7);
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 50px;
+            color: #00ffcc;
+            text-shadow: 0 0 25px rgba(0, 255, 204, 0.8);
+            letter-spacing: 3px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc; }
+            to { text-shadow: 0 0 25px #00ffcc, 0 0 35px #00ffcc; }
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #bbb;
+            margin-bottom: 20px;
+            opacity: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #00ffcc;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #008866;
+            transform: scale(1.1);
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Ultimate Infinite Ticker */
+        .ticker-wrapper {
+            position: absolute;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+            pointer-events: none;
+        }
+
+        /* Top Ticker */
+        .ticker-top {
+            top: 20px;
+        }
+
+        /* Bottom Ticker */
+        .ticker-bottom {
+            bottom: 20px;
+        }
+
+        /* Continuous Animation */
+        .ticker-content {
+            display: inline-block;
+            animation: scrollLeft 90s linear infinite;
+        }
+
+        .ticker-content span {
+            display: inline-block;
+            padding-right: 60px; /* Space between items */
+        }
+
+        @keyframes scrollLeft {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); } /* Half width scroll, seamless repeat */
+        }
+
+        /* Double Content Trick (for seamless loop) */
+        .ticker-content::after {
+            content: attr(data-text);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Scrolling Ticker (Future Tech) -->
+<div class="ticker-wrapper ticker-top">
+    <div class="ticker-content" data-text="
+        🌍 World's First User-Controlled Secure Cloud Vault | 🤖 AI Attack Detection (Future) | 📊 Real-Time Security Dashboard | 🔥 Direct Incident Reporting to CERT-In |
+    ">
+        <span>🌍 World's First User-Controlled Secure Cloud Vault</span>
+        <span>🤖 AI Attack Detection (Future)</span>
+        <span>📊 Real-Time Security Dashboard</span>
+        <span>🔥 Direct Incident Reporting to CERT-In</span>
+    </div>
+</div>
+
+<!-- Bottom Scrolling Ticker (Current Features) -->
+<div class="ticker-wrapper ticker-bottom">
+    <div class="ticker-content" data-text="
+        🔒 Advanced Encryption | ⚡ Real-Time Monitoring | 🔐 Auto-Lock System | 🌐 Independent Cloud Vault | 🚀 AI Threat Detection (Future) | 🔥 No Developer Access | 💣 Total User Control | 💪 Beyond Google Drive | 💥 Full Security Redefined by CyberKnights |
+    ">
+        <span>🔒 Advanced Encryption</span>
+        <span>⚡ Real-Time Monitoring</span>
+        <span>🔐 Auto-Lock System</span>
+        <span>🌐 Independent Cloud Vault</span>
+        <span>🚀 AI Threat Detection (Future)</span>
+        <span>🔥 No Developer Access</span>
+        <span>💣 Total User Control</span>
+        <span>💪 Beyond Google Drive</span>
+        <span>💥 Full Security Redefined by CyberKnights</span>
+    </div>
+</div>
+
+<div class="container">
+    <h1>VaultX5</h1>
+    <h2>A Personal Secure Storage</h2>
+    <button onclick="location.href='/upload'">🔒 Upload File</button>
+    <button onclick="location.href='/download'">🔓 Access Your File</button>
+    <div class="footer">Presented by <strong>CyberKnights</strong></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthSystem - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: url('/static/images/secure.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            color: #f0f0f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.7);
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #00ffcc;
+            text-shadow: 0 0 20px rgba(0, 255, 204, 0.8);
+        }
+
+        .btn {
+            display: block;
+            margin: 15px auto;
+            padding: 12px;
+            width: 80%;
+            background-color: #00ffcc;
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #008866;
+            transform: scale(1.1);
+        }
+
+        /* Ticker Style */
+        .ticker-wrapper {
+            position: absolute;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+            pointer-events: none;
+        }
+
+        .ticker-top {
+            top: 20px;
+        }
+
+        .ticker-bottom {
+            bottom: 20px;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: scrollLeft 90s linear infinite;
+        }
+
+        .ticker-content span {
+            display: inline-block;
+            padding-right: 60px;
+        }
+
+        @keyframes scrollLeft {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .ticker-content::after {
+            content: attr(data-text);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Scrolling Text -->
+<div class="ticker-wrapper ticker-top">
+    <div class="ticker-content" data-text="🔐 Secure Your Data | 🚀 Lightning Fast Authentication | 💥 Built By CyberKnights | 🌟 Join Us Today | ">
+        <span>🔐 Secure Your Data</span>
+        <span>🚀 Lightning Fast Authentication</span>
+        <span>💥 Built By CyberKnights</span>
+        <span>🌟 Join Us Today</span>
+    </div>
+</div>
+
+<!-- Bottom Scrolling Text -->
+<div class="ticker-wrapper ticker-bottom">
+    <div class="ticker-content" data-text="🌐 Cloud Vault | 🔒 Data Protection | 📈 Real-Time Analytics | 🔥 Ultimate Security Experience | ">
+        <span>🌐 Cloud Vault</span>
+        <span>🔒 Data Protection</span>
+        <span>📈 Real-Time Analytics</span>
+        <span>🔥 Ultimate Security Experience</span>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Welcome to AuthSystem</h1>
+    <a href="{{ url_for('login') }}" class="btn">🔑 Login</a>
+    <a href="{{ url_for('register') }}" class="btn">📝 Register</a>
+</div>
+
+</body>
+</html>

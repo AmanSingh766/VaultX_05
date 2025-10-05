@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VaultX - Access Your Secure File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .file-list {
+            background: #1a1a1a;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+        .file-list div {
+            padding: 8px;
+            cursor: pointer;
+            border-bottom: 1px solid #333;
+            color: #00ffcc;
+            transition: background 0.3s;
+        }
+        .file-list div:hover {
+            background: #2a2a2a;
+        }
+        .toast {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background-color: #00ffcc;
+            color: #111;
+            padding: 12px 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+            animation: fadeInOut 4s ease forwards;
+            z-index: 1000;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-30px); }
+            20% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-30px); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Access Your Secure File</h2>
+
+    <div class="file-list" id="fileList">
+        <div>Loading files...</div>
+    </div>
+
+    <input type="text" id="filename" placeholder="Selected Filename" readonly>
+    <input type="password" id="password" placeholder="Enter Your Vault Password">
+    <button onclick="downloadFile()">Download Decrypted File</button>
+
+    <a href="/">🏠 Back to Home</a>
+</div>
+
+<script>
+    window.onload = fetchFileList;
+
+    async function fetchFileList() {
+        const response = await fetch('/get-uploaded-files');
+        if (response.ok) {
+            const files = await response.json();
+            const fileListDiv = document.getElementById('fileList');
+            fileListDiv.innerHTML = files.length ? files.map(file => 
+                `<div onclick="selectFile('${file}')">${file}</div>`).join('') : 
+                `<div>No files uploaded yet.</div>`;
+        } else {
+            document.getElementById('fileList').innerHTML = "<div>Failed to load files.</div>";
+        }
+    }
+
+    function selectFile(filename) {
+        document.getElementById('filename').value = filename;
+    }
+
+    async function downloadFile() {
+        const filename = document.getElementById('filename').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!filename || !password) {
+            showToast("⚠️ Select file & enter password!");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("filename", filename);
+        formData.append("password", password);
+
+        const response = await fetch('/download-file', { method: 'POST', body: formData });
+
+        if (response.ok) {
+            showToast("✅ File Download Started!");
+            const blob = await response.blob();
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            resetForm();
+        } else {
+            showToast("❌ Invalid Password or File Not Found!");
+        }
+    }
+
+    function resetForm() {
+        document.getElementById('filename').value = "";
+        document.getElementById('password').value = "";
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 4000);
+    }
+</script>
+</body>
+</html>

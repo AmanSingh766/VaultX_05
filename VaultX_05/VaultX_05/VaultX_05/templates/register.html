@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | VaultX4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: url('/static/images/secure.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            color: #f0f0f0;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.7);
+        }
+
+        h2 {
+            font-size: 30px;
+            color: #00ffcc;
+            text-shadow: 0 0 20px rgba(0, 255, 204, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            width: 90%;
+            padding: 12px;
+            font-size: 16px;
+            background: #1e1e1e;
+            border: 1px solid #00ff99;
+            border-radius: 5px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #00ffcc;
+            color: #111;
+            font-weight: bold;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #008866;
+            transform: scale(1.1);
+        }
+
+        .register-link {
+            margin-top: 15px;
+            color: #ccc;
+        }
+
+        .register-link a {
+            color: #00ff99;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error, .success, .info, .danger {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .error { color: #ff4d4d; }
+        .success { color: #00ff99; }
+        .info { color: #00ccff; }
+        .danger { color: #ff6666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 Register for VaultX</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" value="{{ prev_data.username if prev_data else '' }}" required>
+                {% if errors.username %}<p class="error">{{ errors.username }}</p>{% endif %}
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email" value="{{ prev_data.email if prev_data else '' }}" required>
+                {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="mobile" placeholder="Mobile" value="{{ prev_data.mobile if prev_data else '' }}" required>
+                {% if errors.mobile %}<p class="error">{{ errors.mobile }}</p>{% endif %}
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+                {% if errors.password %}<p class="error">{{ errors.password }}</p>{% endif %}
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit" class="login-btn">Register</button>
+        </form>
+
+        <p class="register-link">Already have an account? <a href="{{ url_for('login') }}">🔑 Login</a></p>
+    </div>
+</body>
+</html>
